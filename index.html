@@ -6,7 +6,7 @@
 <title>Teaching Hub</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
 <style>
-/* Layout: phone = stacked grade bands; wide screens and TVs = three grade columns with stacked tiles, steered by the remote's arrow keys. */
+/* Layout: phone = stacked grade bands; wide screens and TVs = four grade columns with stacked tiles, steered by the remote's arrow keys. */
 :root {
   --bg: #f3f6f8;
   --surface: #ffffff;
@@ -19,6 +19,8 @@
   --g8-tint: #fbebd8;
   --g9: #4a45b5;
   --g9-tint: #e6e5f8;
+  --g10: #ad2458;
+  --g10-tint: #fbe4ec;
   --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -35,6 +37,8 @@
     --g8-tint: #3d2b16;
     --g9: #a5a1f5;
     --g9-tint: #26254d;
+    --g10: #f590b4;
+    --g10-tint: #43202f;
     color-scheme: dark;
   }
 }
@@ -50,6 +54,8 @@
   --g8-tint: #3d2b16;
   --g9: #a5a1f5;
   --g9-tint: #26254d;
+  --g10: #f590b4;
+  --g10-tint: #43202f;
   color-scheme: dark;
 }
 
@@ -90,6 +96,7 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
 }
 .band.g8 { --c: var(--g8); --t: var(--g8-tint); }
 .band.g9 { --c: var(--g9); --t: var(--g9-tint); }
+.band.g10 { --c: var(--g10); --t: var(--g10-tint); }
 
 .num {
   font-family: var(--font-display);
@@ -99,6 +106,7 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
   color: var(--c);
   grid-row: span 2;
   padding-top: 6px;
+  min-width: 1.3em;
 }
 .label {
   font-size: 0.78rem;
@@ -137,6 +145,7 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
 .note { grid-column: 2; margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
 
 footer { font-size: 0.85rem; color: var(--muted); }
+footer a { color: var(--fg); overflow-wrap: anywhere; }
 
 @media (max-width: 560px) {
   .band { grid-template-columns: 1fr; padding: 16px; }
@@ -145,7 +154,7 @@ footer { font-size: 0.85rem; color: var(--muted); }
   .tiles, .note { grid-column: 1; }
 }
 
-/* Wide screens and TVs: three grade columns, larger type. */
+/* Wide screens and TVs: four grade columns, larger type. */
 @media (min-width: 1100px) {
   html { font-size: 20px; }
   body {
@@ -156,7 +165,7 @@ footer { font-size: 0.85rem; color: var(--muted); }
   .wrap {
     max-width: none;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
     align-items: start;
   }
@@ -182,7 +191,7 @@ footer { font-size: 0.85rem; color: var(--muted); }
 <div class="wrap">
   <header>
     <h1>Jonathan R. Bacolod's Teaching Hub</h1>
-    <p>Flashcards, lesson slides and handouts for Grades 7, 8, and 9. Tap a tile to open it.</p>
+    <p>Flashcards, lesson slides and handouts for Grades 7, 8, 9, and 10. Tap a tile to open it.</p>
   </header>
 
   <section class="band g7" aria-labelledby="g7h">
@@ -233,7 +242,20 @@ footer { font-size: 0.85rem; color: var(--muted); }
     </div>
   </section>
 
-  <footer>The Grade 7, Grade 8 and Grade 9 handouts currently point to the same page.</footer>
+  <section class="band g10" aria-labelledby="g10h">
+    <div class="num" id="g10h" aria-label="Grade 10">10</div>
+    <div class="label">Grade 10</div>
+    <div class="tiles">
+      <a class="tile" href="https://cityofsmiles.github.io/flashcards4tv10/" target="_blank" rel="noopener">
+        <strong>Flashcards</strong><span>Grade 10 flashcards</span>
+      </a>
+      <a class="tile" href="https://cityofsmiles.github.io/g10-slides/" target="_blank" rel="noopener">
+        <strong>Lesson slides</strong><span>Grade 10 lessons</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>For more Math materials, go to <a href="https://texmathpro.github.io/" target="_blank" rel="noopener">https://texmathpro.github.io/</a></footer>
 </div>
 
 <script>
